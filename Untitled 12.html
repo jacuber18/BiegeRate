@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIEGERATE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;900&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #f5efe5;
+  color: #403326;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.game {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.logo {
+  font-size: clamp(48px, 11vw, 82px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  margin: 0;
+}
+
+.logo span { color: #a98c67; }
+
+.subtitle {
+  font-size: 14px;
+  color: #9a866f;
+  margin: 0 0 28px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: #fffaf2;
+  border: 1px solid #e9dfd0;
+  border-radius: 14px;
+  padding: 12px;
+  flex: 1;
+}
+
+.stat small {
+  display: block;
+  color: #a18c74;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 3px;
+}
+
+.swatch {
+  height: 300px;
+  width: 100%;
+  border-radius: 22px;
+  border: 5px solid #fffaf2;
+  box-shadow: 0 8px 25px #6c51301c;
+  transition: background .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch-label {
+  background: #ffffffb8;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  backdrop-filter: blur(5px);
+}
+
+.question {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 22px 0 16px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+button {
+  border: none;
+  padding: 19px 10px;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+button:active { transform: scale(.97); }
+
+.goated {
+  background: #718a65;
+  color: white;
+}
+
+.ragebait {
+  background: #b66d60;
+  color: white;
+}
+
+.result {
+  min-height: 48px;
+  margin: 18px 0 8px;
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.hex {
+  color: #a18c74;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.next {
+  background: #403326;
+  color: white;
+  font-size: 14px;
+  padding: 13px 30px;
+  margin-top: 14px;
+  display: none;
+}
+
+.footer {
+  color: #b2a18c;
+  font-size: 11px;
+  margin-top: 28px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+@media(max-width: 450px) {
+  .swatch { height: 240px; }
+  .logo { letter-spacing: -4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1 class="logo">BIE<span>G</span>ERATE</h1>
+  <p class="subtitle">THE ULTIMATE BEIGE TASTE TEST</p>
+
+  <div class="stats">
+    <div class="stat">
+      <small>SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat">
+      <small>STREAK 🔥</small>
+      <strong id="streak">0</strong>
+    </div>
+    <div class="stat">
+      <small>RATED</small>
+      <strong id="rated">0</strong>
+    </div>
+  </div>
+
+  <div class="swatch" id="swatch">
+    <div class="swatch-label">RATE THIS BEIGE</div>
+  </div>
+
+  <p class="question">Is this shade GOATED or RAGEBAIT?</p>
+
+  <div class="buttons">
+    <button class="goated" onclick="vote('goated')">
+      👍 GOATED
+    </button>
+    <button class="ragebait" onclick="vote('ragebait')">
+      😡 RAGEBAIT
+    </button>
+  </div>
+
+  <div class="result" id="result">Trust your beige instincts.</div>
+  <div class="hex" id="hex">??????</div>
+
+  <button class="next" id="next" onclick="nextShade()">
+    NEXT SHADE →
+  </button>
+
+  <div class="footer">100% BEIGE. 0% BAD TASTE. (MAYBE.)</div>
+</div>
+
+<script>
+const shades = [
+  {name:"Vanilla Cream", hex:"#F3E5C8", rating:"goated"},
+  {name:"Sad Beige", hex:"#C8BBA7", rating:"ragebait"},
+  {name:"Oat Milk", hex:"#E8D5B5", rating:"goated"},
+  {name:"Wet Cardboard", hex:"#A99B87", rating:"ragebait"},
+  {name:"Warm Sand", hex:"#DCC5A1", rating:"goated"},
+  {name:"Unseasoned Rice", hex:"#E3DCCB", rating:"ragebait"},
+  {name:"Biscuit", hex:"#D6B88F", rating:"goated"},
+  {name:"Grandma's Wallpaper", hex:"#B8A58C", rating:"ragebait"},
+  {name:"Almond Milk", hex:"#EADCC5", rating:"goated"},
+  {name:"Dusty Beige", hex:"#B5A48C", rating:"ragebait"},
+  {name:"Buttercream", hex:"#F1DDAF", rating:"goated"},
+  {name:"Mushroom Soup", hex:"#AA9984", rating:"ragebait"},
+  {name:"Champagne Beige", hex:"#E6D0AA", rating:"goated"},
+  {name:"Old Plaster", hex:"#C0B19A", rating:"ragebait"},
+  {name:"Latte Foam", hex:"#DCC6A7", rating:"goated"},
+  {name:"Uninspired Office", hex:"#C9C0B1", rating:"ragebait"},
+  {name:"Honey Oat", hex:"#D7B98C", rating:"goated"},
+  {name:"Ancient Envelope", hex:"#BFAE96", rating:"ragebait"},
+  {name:"Shortbread", hex:"#E8CDA5", rating:"goated"},
+  {name:" beige?", hex:"#C5B8A3", rating:"ragebait"}
+];
+
+let current;
+let score = 0;
+let streak = 0;
+let rated = 0;
+let available = [];
+
+function nextShade() {
+  if (available.length === 0) {
+    available = [...shades].sort(() => Math.random() - 0.5);
+  }
+
+  current = available.pop();
+
+  document.getElementById("swatch").style.background = current.hex;
+  document.getElementById("swatch").querySelector(".swatch-label").textContent =
+    "WHAT'S THE VERDICT?";
+  document.getElementById("result").textContent =
+    "Trust your beige instincts.";
+  document.getElementById("hex").textContent = "??????";
+  document.getElementById("next").style.display = "none";
+
+  document.querySelectorAll(".buttons button").forEach(b => b.disabled = false);
+}
+
+function vote(choice) {
+  if (!current || document.querySelector(".buttons button").disabled) return;
+
+  rated++;
+
+  const correct = choice === current.rating;
+
+  if (correct) {
+    score++;
+    streak++;
+    document.getElementById("result").textContent =
+      "🔥 CORRECT. You have elite beige taste.";
+  } else {
+    streak = 0;
+    document.getElementById("result").textContent =
+      "💀 WRONG. Your beige privileges are revoked.";
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("streak").textContent = streak;
+  document.getElementById("rated").textContent = rated;
+
+  document.getElementById("hex").textContent =
+    current.name + " • " + current.hex;
+
+  document.getElementById("swatch").querySelector(".swatch-label").textContent =
+    current.name.toUpperCase();
+
+  document.getElementById("next").style.display = "inline-block";
+
+  document.querySelectorAll(".buttons button").forEach(b => b.disabled = true);
+}
+
+nextShade();
+</script>
+</body>
+</html>
